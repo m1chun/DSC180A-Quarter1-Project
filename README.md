@@ -4,8 +4,8 @@
 ## AI and Human Contribution Statement
 The code in this repository was largely adapted from existing code that our mentor, Professor Emily Aiken worked on. It comes from the code 
 released with *On the Meta-Design of Allocation Problems* (Fischer-Abaigar et al., 2026), 
-which was originally written for household survey data from Ethiopia. Our work consisted 
-of editing and adapting this existing code to the 2019 Malawi Integrated Household 
+which was originally written for household survey data from Ethiopia. The code can be found at https://github.com/unai-fa/relative-value-of-prediction 
+Our work consisted of editing and adapting this existing code to the 2019 Malawi Integrated Household 
 Survey (LSMS).
 
 Human contribution: Group members (Maya, Simone, Margot, and Mieko) made all decisions 
