@@ -1,6 +1,49 @@
 # DSC180A-Quarter1-Project
 ### Group Members: Maya Sissel, Simone Rao, Margot Nissen, and Mieko Chun
 
+## 1. Accessing the Data
+We use the **Malawi Fifth Integrated Household Survey (IHS5) 2019–2020** from the 
+World Bank Living Standards Measurement Study (LSMS). The data is free, but you need 
+a World Bank Microdata account and must accept the terms of use, so it is not 
+included in this repo.
+
+Unzip it and place the folder so this path exists:
+   ```
+   data/raw/MWI_2019_IHS-V_v06_M_Stata/
+   ```
+
+The files used are:
+
+| File | Contents |
+|---|---|
+| `ihs5_consumption_aggregate.dta` | household consumption, region, household size |
+| `HH_MOD_B.dta` | household roster (demographics) |
+| `HH_MOD_C.dta` | education |
+| `HH_MOD_F.dta` | housing characteristics |
+| `HH_MOD_L.dta` | durable assets |
+| `HH_MOD_M.dta` | farm assets |
+
+## 2. Dependencies
+Python 3.10+ with the following packages:
+- `numpy`, `pandas`, `scikit-learn`, `matplotlib`, `jupyter`
+- `rvp`: the allocation and welfare-surface package from Fischer-Abaigar et al. (2026)
+
+The figures use LaTeX for labels if it is installed. If not, matplotlib falls back 
+to its built-in math rendering automatically, so no LaTeX install is required.
+
+## 3. Reproducing the Results
+Run the two notebooks in order from the repo root:
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace notebooks/01_preprocessing_and_model.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/02_welfare_surfaces.ipynb
+```
+
+| Step | What it does | Output |
+|---|---|---|
+| `01-malawi-poverty-targeting-preprocessing-and-model.ipynb` | Cleans and merges the survey modules into one household-level dataset (11,434 households), then trains a LASSO model to predict log consumption on 10 random 75/25 train/test splits | `data/processed/survey_2019_2020.csv`, `data/seed/seed_0.csv` … `seed_9.csv` |
+| `02-malawi-poverty-targeting.ipynb` | Loads the predictions and builds welfare surfaces and budget expansion paths under the step utility and the CRRA utility, plus the capacity vs. transfer size analysis | Welfare surface figures |
+
 ## AI and Human Contribution Statement
 The code in this repository was largely adapted from existing code that our mentor, Professor Emily Aiken worked on. It comes from the code 
 released with *On the Meta-Design of Allocation Problems* (Fischer-Abaigar et al., 2026), 
