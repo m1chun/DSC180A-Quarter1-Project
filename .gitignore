@@ -1,6 +1,6 @@
 .DS_Store
 .Rhistory
-data/raw/
-**/data/raw/
 Malawi/data/raw/
+Malawi/data/seed/
+Malawi/data/survey_2019_2020.csv
 Malawi/survey_2019_2020.csv
