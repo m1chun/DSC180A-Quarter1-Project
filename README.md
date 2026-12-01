@@ -7,9 +7,12 @@ World Bank Living Standards Measurement Study (LSMS). The data is free, but you 
 a World Bank Microdata account and must accept the terms of use, so it is not 
 included in this repo.
 
-Unzip it and place the folder so this path exists:
+1. Go to https://microdata.worldbank.org/catalog/3818/study-description
+2. Log in or create a free account, then open the **Get Microdata** tab.
+3. Download the **Stata** version of the data.
+4. Unzip it and place the folder so this path exists:
    ```
-   data/raw/MWI_2019_IHS-V_v06_M_Stata/
+   Malawi/data/raw/MWI_2019_IHS-V_v06_M_Stata/
    ```
 
 The files used are:
@@ -26,17 +29,28 @@ The files used are:
 ## 2. Dependencies
 Python 3.10+ with the following packages:
 - `numpy`, `pandas`, `scikit-learn`, `matplotlib`, `jupyter`
-- `rvp`: the allocation and welfare-surface package from Fischer-Abaigar et al. (2026)
+- `rvp`: the allocation and welfare-surface package from Fischer-Abaigar et al. (2026) which can be accessed here https://github.com/unai-fa/relative-value-of-prediction
+
+To install:
+```bash
+git clone <https://github.com/m1chun/DSC180A-Quarter1-Project.git>
+cd DSC180A-Quarter1-Project
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install numpy pandas scikit-learn matplotlib jupyter
+pip install git+https://github.com/unai-fa/relative-value-of-prediction.git
+```
 
 The figures use LaTeX for labels if it is installed. If not, matplotlib falls back 
 to its built-in math rendering automatically, so no LaTeX install is required.
 
 ## 3. Reproducing the Results
-Run the two notebooks in order from the repo root:
+Run the two notebooks in order:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace notebooks/01_preprocessing_and_model.ipynb
-jupyter nbconvert --to notebook --execute --inplace notebooks/02_welfare_surfaces.ipynb
+cd Malawi
+jupyter nbconvert --to notebook --execute --inplace 01-malawi-poverty-targeting-preprocessing-and-model.ipynb
+jupyter nbconvert --to notebook --execute --inplace 02-malawi-poverty-targeting.ipynb
 ```
 
 | Step | What it does | Output |
@@ -57,5 +71,4 @@ equivalents, data cleaning, feature selection, and running the analysis.
 
 AI contribution: Since the pipeline was already written, AI (Claude) was used 
 only in a limited way, to help debug errors that came up while editing the existing code 
-for the new dataset. AI did not write the pipeline or the analysis. All AI-suggested 
-changes were reviewed and tested by group members.
+for the new dataset. AI did not write the pipeline or the analysis. AI was also used to help organize the repository for reproducibility (folder structure, relative file paths, and this README). AI assistance was used for improving the appearance of visualizations in the 01 notebook. All AI-suggested changes were reviewed and tested by group members.
